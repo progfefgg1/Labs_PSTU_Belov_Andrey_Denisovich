@@ -1,4 +1,4 @@
-#include <iostream>
+ц#include <iostream>
 #include <string>
 #include <Windows.h>
 
@@ -16,14 +16,6 @@ struct Stack
     int size;
 };
 
-void SetNode(Node* &temp, int data, Node* next_ptr)
-{
-    temp = new Node;
-    temp -> next_ptr = next_ptr;
-    temp -> data = data;
-    return;
-}
-
 bool StackIsEmpty(Stack* stack)
 {
     return stack -> size == 0;
@@ -31,8 +23,9 @@ bool StackIsEmpty(Stack* stack)
 
 void Push(Stack* stack, int data)
 {
-    Node* new_node;
-    SetNode(new_node, data, stack -> head);
+    Node* new_node = new Node;
+    new_node -> next_ptr = stack->head;
+    new_node -> data = data;
     stack -> head = new_node;
     stack -> size++;
 }
